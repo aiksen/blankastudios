@@ -11,7 +11,7 @@ h1,h2,h3{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:112%;font-we
 
 /* Navegación */
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#050506ee,#05050600)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 Archivo,sans-serif;font-stretch:118%}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 Archivo,sans-serif;font-stretch:118%}
 .logo svg{width:28px;height:28px;flex:none}
 nav ul{display:flex;gap:clamp(12px,2.5vw,32px);list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;font-size:15px;color:var(--dim);padding:10px 0;display:inline-block}
@@ -31,7 +31,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 #lang-btn:focus-visible,.menu button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 nav ul{align-items:center}
 @media(max-width:620px){nav ul li:nth-child(2){display:none}}
-@media(max-width:460px){nav ul li:nth-child(1){display:none}}
+@media(max-width:460px){nav ul li:nth-child(1){display:none}.logo{font-size:17px}}
 
 /* Portada */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;overflow:hidden;background:#07080b}
