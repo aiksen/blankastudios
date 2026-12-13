@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blankastudios</title>
-<meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle, una sección sobre el estudio, noticias y contacto. Parecida a la web de un estudio de videojuegos o productora.">
+<meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle (la de Bubble Pop! tiene burbujas animadas que se pueden reventar), una sección sobre el estudio, noticias y contacto. Parecida a la web de un estudio de videojuegos o productora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050506;--bg2:#0d0e11;--ink:#f2f1ed;--dim:#9a9ca3;--line:#24262c;--acc:#e8392b}
 *{box-sizing:border-box;min-width:0}
@@ -50,6 +50,8 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
 .card{all:unset;cursor:pointer;display:block;position:relative;background:var(--bg2)}
 .card .art{aspect-ratio:4/5;overflow:hidden}
+.art{position:relative}
+.art canvas.bp{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
 .card .art svg{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art svg,.card:focus-visible .art svg{transform:scale(1.05)}
 .card .meta{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(#0000,#000c 60%)}
@@ -288,8 +290,162 @@ function cover(p){
   const id = 'g' + (uid++);
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
-    <rect width="400" height="500" fill="url(#${id})"/>${motif(p.motivo, '#f4ece0')}</svg>`;
+    <rect width="400" height="500" fill="url(#${id})"/>${p.motivo==='burbujas' ? '' : motif(p.motivo, '#f4ece0')}</svg>`
+    + (p.motivo==='burbujas' ? '<canvas class="bp" aria-label="Minijuego: toca dos burbujas del mismo color"></canvas>' : '');
 }
+
+
+/* Burbujas animadas de Bubble Pop! (mismos colores y dibujo que el juego) */
+const bubbles = (() => {
+  const COLORS = [
+    {main:'#ff4d8d', light:'#ffb3cf', dark:'#a31649', glow:'rgba(255,77,141,.7)'},
+    {main:'#06d6a0', light:'#a8ffea', dark:'#036b50', glow:'rgba(6,214,160,.7)'},
+    {main:'#ffd166', light:'#fff2cc', dark:'#9e7411', glow:'rgba(255,209,102,.7)'},
+    {main:'#3a86ff', light:'#b8d4ff', dark:'#14428c', glow:'rgba(58,134,255,.7)'},
+    {main:'#9b5de5', light:'#e2c7ff', dark:'#4f1e8a', glow:'rgba(155,93,229,.7)'},
+    {main:'#ff7b00', light:'#ffd4ab', dark:'#8f4300', glow:'rgba(255,123,0,.7)'}
+  ];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scenes = new Set();
+  let last = 0, running = false;
+
+  function make(cv){
+    const S = {cv, ctx:cv.getContext('2d'), w:1, h:1, list:[], parts:[], waves:[], texts:[], sel:null, bad:null, badT:0, timer:1.5, queue:[], visible:true};
+    const size = () => {
+      const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      if(!r.width) return;
+      S.w = r.width; S.h = r.height; cv.width = r.width*d; cv.height = r.height*d;
+      S.ctx.setTransform(d,0,0,d,0,0);
+      if(still) draw(S);
+    };
+    S.ro = new ResizeObserver(size); S.ro.observe(cv);
+    S.io = new IntersectionObserver(es => { S.visible = es[0].isIntersecting; }); S.io.observe(cv);
+    cv.addEventListener('click', e => tap(S, e));
+    size();
+    return S;
+  }
+
+  function pairs(S){ return Math.max(3, Math.min(6, Math.round(S.w*S.h/70000))); }
+
+  function spawn(S, color){
+    const base = Math.min(S.w, S.h);
+    const radius = Math.max(18, base*(.07 + Math.random()*.05));
+    let x = 0, y = 0;
+    for(let i=0;i<30;i++){
+      x = radius + Math.random()*Math.max(1, S.w - radius*2);
+      y = radius + Math.random()*Math.max(1, S.h - radius*2);
+      if(!S.list.some(o => Math.hypot(o.x-x, o.y-y) < o.r + radius + 12)) break;
+    }
+    const a = Math.random()*Math.PI*2, sp = 14 + Math.random()*20;
+    S.list.push({x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, r:radius, scale:still?1:.1, grow:-Math.random()*.6, color, ph:Math.random()*6.3, ws:2.5+Math.random()*2});
+  }
+  function spawnPair(S){
+    const used = S.list.map(b => b.color);
+    const free = COLORS.filter(c => !used.includes(c));
+    const pool = free.length ? free : COLORS;
+    const c = pool[Math.floor(Math.random()*pool.length)];
+    spawn(S, c); spawn(S, c);
+  }
+
+  function pop(S, b, label){
+    const i = S.list.indexOf(b); if(i < 0) return;
+    S.list.splice(i, 1);
+    if(S.sel === b) S.sel = null;
+    S.waves.push({x:b.x, y:b.y, r:b.r*.5, max:b.r*2.3, a:.9, c:b.color.light});
+    for(let k=0;k<12;k++){
+      const an = Math.PI*2*k/12 + (Math.random()-.5)*.3, sp = 90 + Math.random()*190;
+      S.parts.push({x:b.x, y:b.y, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp, r:3+Math.random()*5, c:k%2 ? b.color.light : b.color.main, life:.45+Math.random()*.25});
+    }
+    if(label) S.texts.push({x:b.x, y:b.y-8, life:.9, t:label});
+  }
+
+  function tap(S, e){
+    const r = S.cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const hit = S.list.slice().reverse().find(b => Math.hypot(b.x-x, b.y-y) < b.r*b.scale + 6);
+    if(!hit) return;
+    e.bpHit = true;
+    if(!S.sel){ S.sel = hit; S.timer = Math.max(S.timer, 3); }
+    else if(S.sel === hit){ S.sel = null; }
+    else if(S.sel.color === hit.color){ const a = S.sel; pop(S, a, null); pop(S, hit, 'POP!'); }
+    else { S.bad = [S.sel, hit]; S.badT = .6; S.sel = null; }
+    if(still){ step(S, 0); draw(S); }
+  }
+
+  function step(S, dt){
+    while(S.list.length < pairs(S)*2) spawnPair(S);
+    for(const b of S.list){
+      b.grow += dt;
+      if(b.grow > 0) b.scale += (1 - b.scale)*Math.min(1, dt*5);
+      b.ph += b.ws*dt; b.x += b.vx*dt; b.y += b.vy*dt;
+      if(b.x < b.r){ b.x = b.r; b.vx = Math.abs(b.vx); }
+      if(b.x > S.w-b.r){ b.x = S.w-b.r; b.vx = -Math.abs(b.vx); }
+      if(b.y < b.r){ b.y = b.r; b.vy = Math.abs(b.vy); }
+      if(b.y > S.h-b.r){ b.y = S.h-b.r; b.vy = -Math.abs(b.vy); }
+    }
+    for(let i=S.queue.length-1;i>=0;i--){ const q = S.queue[i]; q.d -= dt; if(q.d <= 0){ pop(S, q.b, null); S.queue.splice(i,1); } }
+    if(S.badT > 0){ S.badT -= dt; if(S.badT <= 0) S.bad = null; }
+    S.timer -= dt;
+    if(S.timer <= 0 && !S.queue.length && !S.sel){
+      S.timer = 1.4 + Math.random()*2.8;
+      const ready = S.list.filter(b => b.scale > .95);
+      const f = ready[Math.floor(Math.random()*ready.length)];
+      if(f){ const s2 = ready.find(o => o !== f && o.color === f.color); pop(S, f, null); if(s2) S.queue.push({b:s2, d:.16+Math.random()*.1}); }
+    }
+    for(let i=S.parts.length-1;i>=0;i--){ const p = S.parts[i]; p.x += p.vx*dt; p.y += p.vy*dt; p.vx *= .94; p.vy *= .94; p.life -= dt; if(p.life <= 0) S.parts.splice(i,1); }
+    for(let i=S.waves.length-1;i>=0;i--){ const w = S.waves[i]; w.r += (w.max-w.r)*10*dt; w.a -= 2.4*dt; if(w.a <= 0) S.waves.splice(i,1); }
+    for(let i=S.texts.length-1;i>=0;i--){ const t = S.texts[i]; t.y -= 65*dt; t.life -= dt; if(t.life <= 0) S.texts.splice(i,1); }
+  }
+
+  function draw(S){
+    const c = S.ctx, now = performance.now();
+    c.clearRect(0, 0, S.w, S.h);
+    for(const b of S.list){
+      const sel = S.sel === b, bad = S.bad && S.bad.includes(b);
+      const pulse = (sel || bad) ? 1.14 + Math.sin(now*.016)*.06 : 1;
+      const r = b.r*b.scale*pulse;
+      if(r < .5) continue;
+      const wx = 1 + Math.sin(b.ph)*.03, wy = 1 - Math.sin(b.ph)*.03;
+      const sx = bad ? Math.sin(now*.06)*4 : 0;
+      c.save(); c.translate(b.x + sx, b.y);
+      if(bad){ c.beginPath(); c.arc(0,0,r+11,0,7); c.strokeStyle = '#ff3b5c'; c.lineWidth = 4.5; c.stroke(); c.shadowColor = '#ff3b5c'; c.shadowBlur = 26; }
+      else if(sel){ c.save(); c.rotate(now*.003); c.beginPath(); c.arc(0,0,r+9,0,7); c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.setLineDash([8,6]); c.stroke(); c.restore(); c.shadowColor = '#fff'; c.shadowBlur = 22; }
+      else { c.shadowColor = b.color.glow; c.shadowBlur = 12; }
+      c.scale(wx, wy);
+      const g = c.createRadialGradient(-r*.32, -r*.35, r*.1, 0, 0, r);
+      g.addColorStop(0, b.color.light); g.addColorStop(.55, b.color.main); g.addColorStop(1, b.color.dark);
+      c.beginPath(); c.arc(0,0,r,0,7); c.fillStyle = g; c.fill();
+      c.lineWidth = sel ? 3 : 2; c.strokeStyle = sel ? '#fff' : 'rgba(255,255,255,.55)'; c.stroke();
+      c.shadowBlur = 0;
+      c.rotate(-Math.PI/4);
+      c.beginPath(); c.ellipse(0, -r*.52, r*.36, r*.16, 0, 0, 7); c.fillStyle = 'rgba(255,255,255,.65)'; c.fill();
+      c.beginPath(); c.arc(r*.34, -r*.35, r*.09, 0, 7); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill();
+      c.restore();
+    }
+    for(const w of S.waves){ c.globalAlpha = Math.max(0, w.a); c.beginPath(); c.arc(w.x, w.y, w.r, 0, 7); c.strokeStyle = w.c; c.lineWidth = 3; c.stroke(); }
+    for(const p of S.parts){ c.globalAlpha = Math.max(0, p.life/.6); c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fillStyle = p.c; c.fill(); }
+    c.font = '700 22px Fredoka, Archivo, sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round';
+    for(const t of S.texts){ c.globalAlpha = Math.min(1, t.life*1.8); c.lineWidth = 5; c.strokeStyle = '#0b1026'; c.strokeText(t.t, t.x, t.y); c.fillStyle = '#fff'; c.fillText(t.t, t.x, t.y); }
+    c.globalAlpha = 1;
+  }
+
+  function loop(t){
+    const dt = Math.min(.05, (t - last)/1000 || 0); last = t;
+    for(const S of scenes){
+      if(!S.cv.isConnected){ S.ro.disconnect(); S.io.disconnect(); scenes.delete(S); continue; }
+      if(S.visible && S.w > 1){ step(S, dt); draw(S); }
+    }
+    if(scenes.size) requestAnimationFrame(loop); else running = false;
+  }
+
+  return { scan(){
+    document.querySelectorAll('canvas.bp:not([data-on])').forEach(cv => {
+      cv.dataset.on = '1';
+      const S = make(cv); scenes.add(S);
+      if(still){ step(S, 0); for(const b of S.list) b.scale = 1; draw(S); }
+    });
+    if(!still && scenes.size && !running){ running = true; last = performance.now(); requestAnimationFrame(loop); }
+  }};
+})();
 
 const grid = document.getElementById('grid');
 const filters = document.getElementById('filters');
@@ -311,11 +467,12 @@ function renderFilters(){
 
 filters.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
-  actual = b.dataset.t; renderFilters(); render();
+  actual = b.dataset.t; renderFilters(); render(); bubbles.scan(); bubbles.scan();
 });
 
 const dlg = document.getElementById('dlg');
 grid.addEventListener('click', e => {
+  if(e.bpHit) return;
   const c = e.target.closest('.card'); if(!c) return;
   const p = PROYECTOS[+c.dataset.i];
   document.getElementById('d-art').innerHTML = cover(p);
@@ -326,6 +483,7 @@ grid.addEventListener('click', e => {
   const lk = document.getElementById('d-link');
   lk.hidden = !p.enlace; if(p.enlace) lk.href = p.enlace;
   dlg.showModal();
+  bubbles.scan();
 });
 document.getElementById('dlg-x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
@@ -337,7 +495,7 @@ document.getElementById('news').innerHTML = NOTICIAS.map(n => {
 }).join('');
 
 document.getElementById('yr').textContent = new Date().getFullYear();
-renderFilters(); render();
+renderFilters(); render(); bubbles.scan();
 }
 </script>
 </body>
