@@ -27,10 +27,19 @@ nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;jus
 nav ul{display:flex;gap:clamp(12px,2.5vw,32px);list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;font-size:15px;color:var(--dim);padding:10px 0;display:inline-block}
 nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line)}
-.lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--dim);min-width:44px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lang{position:relative}
+#lang-btn{display:flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);min-width:44px;min-height:40px;padding:0 12px;cursor:pointer}
+#lang-btn svg{flex:none;transition:transform .2s}
+.menu{position:absolute;right:0;top:100%;padding-top:6px;display:none;min-width:140px}
+.menu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font:600 14px Inter,sans-serif;background:var(--bg2);border:1px solid var(--line);border-top-width:0;color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer;text-align:start}
+.menu button:first-child{border-top-width:1px}
+.menu small{color:var(--dim);font-weight:400;font-size:13px}
+.menu button:hover{background:#1a1c21}
+.menu button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.menu button[aria-pressed=true] small{color:#44464d}
+.lang.open .menu{display:block}.lang.open #lang-btn svg{transform:rotate(180deg)}
+@media(hover:hover){.lang:hover .menu{display:block}.lang:hover #lang-btn svg{transform:rotate(180deg)}}
+#lang-btn:focus-visible,.menu button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 nav ul{align-items:center}
 @media(max-width:620px){nav ul li:nth-child(2),nav ul li:nth-child(3){display:none}}
 @media(max-width:460px){nav ul li:nth-child(1){display:none}}
@@ -126,7 +135,7 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
     <li><a href="#estudio" data-i18n="nEst">Estudio</a></li>
     <li><a href="#noticias" data-i18n="nNot">Noticias</a></li>
     <li><a href="#contacto" data-i18n="nCon">Contacto</a></li>
-    <li class="lang" role="group" aria-label="Idioma" data-i18n-aria="idioma"><button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></li>
+    <li class="lang" id="lang"><button type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma" data-i18n-aria="idioma"><span id="lang-cur">ES</span> <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu" id="lang-menu"><button type="button" data-lang="es" aria-pressed="true">ES <small>Español</small></button><button type="button" data-lang="en" aria-pressed="false">EN <small>English</small></button></div></li>
   </ul>
 </nav>
 
@@ -160,7 +169,7 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
     <g fill="#f2f1ed" opacity=".55"><circle cx="210" cy="140" r="1.4"/><circle cx="420" cy="90" r="1"/><circle cx="640" cy="210" r="1.2"/><circle cx="820" cy="120" r="1"/><circle cx="1400" cy="160" r="1.3"/><circle cx="1500" cy="300" r="1"/><circle cx="330" cy="330" r="1"/><circle cx="90" cy="260" r="1.2"/></g>
   </svg>
   <div class="in">
-    <h1>Blanka<br>studios</h1>
+    <h1>Blanka<br>Studios</h1>
     <p data-i18n="heroP">Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.</p>
     <a class="cta" href="#proyectos"><span data-i18n="verProy">Ver proyectos</span> <i aria-hidden="true">→</i></a>
   </div>
@@ -574,13 +583,21 @@ function setLang(l){
   document.documentElement.lang = l;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('.lang button[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.getElementById('lang-cur').textContent = l.toUpperCase();
   renderFilters(); render(); renderNews(); bubbles.scan();
   if(abierto && dlg.open) fillDialog(abierto, false);
 }
-document.querySelector('.lang').addEventListener('click', e => {
-  const b = e.target.closest('button[data-lang]'); if(b && b.dataset.lang !== lang) setLang(b.dataset.lang);
+const langEl = document.getElementById('lang'), langBtn = document.getElementById('lang-btn');
+const openLang = o => { langEl.classList.toggle('open', o); langBtn.setAttribute('aria-expanded', o); };
+langBtn.addEventListener('click', () => openLang(!langEl.classList.contains('open')));
+langEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]'); if(!b) return;
+  if(b.dataset.lang !== lang) setLang(b.dataset.lang);
+  openLang(false); langBtn.focus();
 });
+document.addEventListener('click', e => { if(!langEl.contains(e.target)) openLang(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && langEl.classList.contains('open')){ openLang(false); langBtn.focus(); } });
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 setLang(lang);
