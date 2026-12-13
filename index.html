@@ -27,7 +27,7 @@
 </nav>
 
 <header class="hero" id="inicio">
-  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060a"/><stop offset=".62" stop-color="#1b1f2a"/><stop offset="1" stop-color="#3a3d45"/></linearGradient>
       <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6ea"/><stop offset=".55" stop-color="#f4e6d2"/><stop offset="1" stop-color="#f4e6d2" stop-opacity="0"/></radialGradient>
@@ -36,23 +36,24 @@
       <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16181d"/><stop offset="1" stop-color="#050506"/></linearGradient>
     </defs>
     <rect width="1600" height="1000" fill="url(#sky)"/>
-    <circle cx="1120" cy="470" r="420" fill="url(#halo)"/>
-    <circle cx="1120" cy="470" r="150" fill="url(#sun)"/>
-    <circle cx="1120" cy="470" r="104" fill="#fbf3e6"/>
+    <circle cx="1240" cy="470" r="420" fill="url(#halo)"/>
+    <circle cx="1240" cy="470" r="150" fill="url(#sun)"/>
+    <circle cx="1240" cy="470" r="104" fill="#fbf3e6"/>
     <path d="M0 640 C180 600 300 560 430 585 S700 520 860 560 1120 600 1260 570 1480 540 1600 575 V1000 H0Z" fill="#2b2e36"/>
     <path d="M0 690 C220 650 380 670 560 640 S880 680 1060 650 1380 690 1600 655 V1000 H0Z" fill="#1d2027"/>
     <rect y="560" width="1600" height="200" fill="url(#fog)"/>
     <path d="M0 735 C300 720 600 728 900 722 S1400 728 1600 724 V1000 H0Z" fill="url(#ground)"/>
     <path d="M0 735 C300 720 600 728 900 722 S1400 728 1600 724" fill="none" stroke="#6c707a" stroke-width="1.5" opacity=".6"/>
-    <!-- Figura solitaria con sombra larga -->
-    <path d="M1004 760 L560 840 L560 846 L1006 768Z" fill="#000" opacity=".55"/>
+    <!-- Perro negro sentado, de espaldas, mirando el sol -->
+    <g transform="translate(1240 760) scale(1.35) translate(-1004 -762)">
+    <path d="M968 762 L540 846 L540 856 L1082 768Z" fill="#000" opacity=".55"/>
+    <ellipse cx="1010" cy="764" rx="48" ry="5" fill="#000" opacity=".6"/>
     <g fill="#0a0b0e">
-      <ellipse cx="1004" cy="764" rx="18" ry="4" fill="#000" opacity=".6"/>
-      <path d="M996 762 L998 712 L992 708 L990 672 C990 660 996 652 1004 652 C1012 652 1018 660 1018 672 L1016 708 L1010 712 L1012 762 L1006 762 L1004 718 L1002 762Z"/>
-      <circle cx="1004" cy="640" r="11"/>
-      <path d="M1016 672 L1032 702 L1028 704 L1014 682Z"/>
+      <path d="M964 762 C958 742 962 722 977 709 C984 701 986 691 987 681 C988 674 989 669 991 665 C986 659 985 650 988 642 L983 617 L999 633 C1004 631 1010 631 1015 633 L1029 615 L1025 639 C1031 641 1040 645 1045 651 C1047 656 1042 659 1037 659 C1031 660 1027 662 1024 667 C1026 673 1027 680 1027 688 C1029 698 1033 706 1038 713 C1051 725 1052 746 1046 762Z"/>
+      <path d="M1042 756 C1058 758 1074 759 1090 756 C1092 762 1072 767 1042 767Z"/>
     </g>
-    <path d="M1010 650 C1012 660 1016 670 1018 680" stroke="#f4e6d2" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M1029 615 L1025 639 C1031 641 1040 645 1045 651 M1024 667 C1026 673 1027 680 1027 688 C1029 698 1033 706 1038 713 C1051 725 1052 746 1046 762" fill="none" stroke="#f4e6d2" stroke-width="1.6" opacity=".55"/>
+    </g>
     <g fill="#f2f1ed" opacity=".55"><circle cx="210" cy="140" r="1.4"/><circle cx="420" cy="90" r="1"/><circle cx="640" cy="210" r="1.2"/><circle cx="820" cy="120" r="1"/><circle cx="1400" cy="160" r="1.3"/><circle cx="1500" cy="300" r="1"/><circle cx="330" cy="330" r="1"/><circle cx="90" cy="260" r="1.2"/></g>
   </svg>
   <div class="in">
