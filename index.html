@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle (la de Bubble Pop! tiene burbujas animadas que se pueden reventar), una sección sobre el estudio, noticias y contacto. Parecida a la web de un estudio de videojuegos o productora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@700&family=Overpass:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050506;--bg2:#0d0e11;--ink:#f2f1ed;--dim:#9a9ca3;--line:#24262c;--acc:#e8392b}
 *{box-sizing:border-box;min-width:0}
@@ -47,10 +47,12 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .filters button{font:500 15px Inter,sans-serif;color:var(--dim);background:none;border:1px solid var(--line);min-height:44px;padding:0 18px;cursor:pointer}
 .filters button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .filters button:focus-visible,.card:focus-visible,.cta:focus-visible,dialog button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
 .card{all:unset;cursor:pointer;display:block;position:relative;background:var(--bg2)}
-.card .art{aspect-ratio:4/5;overflow:hidden}
+.card .art{aspect-ratio:5/4;overflow:hidden}
+@media(max-width:700px){.card .art{aspect-ratio:4/5}}
 .art{position:relative}
+.ruta{animation:ruta 1.6s linear infinite}@keyframes ruta{to{stroke-dashoffset:-38}}
 .art canvas.bp{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
 .card .art svg{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art svg,.card:focus-visible .art svg{transform:scale(1.05)}
@@ -231,19 +233,25 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
    tipo: categoría para los filtros
    estado: texto corto (En desarrollo, Publicado, Concepto…)
    c1 / c2: colores del fondo de la portada (arriba / abajo)
-   motivo: burbujas | sol | anillos | lineas | torre | grieta | ola
+   motivo: burbujas | topo | sol | anillos | lineas | torre | grieta | ola
    enlace: dirección para jugar o ver el proyecto (opcional)
+   boton: texto del botón del enlace (opcional, por defecto «Jugar ahora»)
    destacado: true para que ocupe todo el ancho
    ============================================================ */
 const PROYECTOS = [
   {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego arcade', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Navegador, móvil y ordenador',
    desc:'Toca dos burbujas seguidas del mismo color para hacerlas explotar, pero si tocas un color distinto pierdes al instante. Encadena parejas rápidas para multiplicar tus puntos. Tiene modo normal y contrarreloj de 60 segundos, burbujas especiales (arcoíris, reloj, bomba y hielo) que aparecen al subir de nivel, ranking online de jugadores, música, y versión en español e inglés.',
    enlace:'https://aiksen.github.io/bubble-pop-game/',
-   c1:'#0b1026', c2:'#ff4d8d', motivo:'burbujas', destacado:true}
+   c1:'#0b1026', c2:'#ff4d8d', motivo:'burbujas'},
+  {titulo:'Calcula Chile', año:2026, tipo:'Herramienta web', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Web',
+   desc:'Calculadoras de plata para Chile con la UF de hoy: crédito hipotecario, sueldo líquido, finiquito, jubilación e interés compuesto. La UF, la UTM y el dólar se actualizan solos cada mañana con datos del Banco Central y el SII. Sin registro, con fórmulas explicadas y resultados que se pueden compartir con un enlace.',
+   enlace:'https://aiksen.github.io/calcula-chile/', boton:'Abrir calculadoras',
+   c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'}
 ];
 
 const NOTICIAS = [
   {fecha:'2026-12-13', titulo:'Bubble Pop! ya se puede jugar gratis en el navegador', etiqueta:'Lanzamiento'},
+  {fecha:'2026-12-10', titulo:'Lanzamos Calcula Chile: calculadoras financieras con la UF del día', etiqueta:'Lanzamiento'},
   {fecha:'2026-12-01', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio'}
 ];
 /* ============================================================ */
@@ -276,6 +284,16 @@ function motif(m, light){
     case 'anillos': return `<circle cx="200" cy="230" r="54" fill="${L}"/><circle cx="214" cy="218" r="54" fill="#000" opacity=".35"/>
       ${[90,130,175].map((r,i)=>`<ellipse cx="200" cy="230" rx="${r*1.5}" ry="${r*.42}" stroke="${L}" stroke-opacity="${.6-i*.15}" stroke-width="2" fill="none" transform="rotate(-14 200 230)"/>`).join('')}
       <circle cx="80" cy="300" r="7" fill="${L}"/><circle cx="330" cy="160" r="4" fill="${L}"/>`;
+    case 'topo': {
+      const B = '#a8551b', M = '#d6127e', I = '#13242e';
+      const rings = [[300,150,[40,75,110,150,195]],[90,390,[30,60,95,135]]];
+      return `<rect width="400" height="500" fill="#fbfbf2" opacity=".0"/>`
+        + rings.map(([x,y,rs]) => rs.map((r,i) => `<path d="M${x-r} ${y} C${x-r} ${y-r*.8} ${x+r*.7} ${y-r*1.05} ${x+r} ${y-r*.1} S${x+r*.4} ${y+r*.95} ${x-r*.2} ${y+r*.85} S${x-r} ${y+r*.4} ${x-r} ${y}Z" fill="${i===rs.length-1?'#fbfbf2':'none'}" fill-opacity=".35" stroke="${B}" stroke-opacity="${.85-i*.12}" stroke-width="${i===0?2.2:1.4}"/>`).join('')).join('')
+        + `<path class="ruta" d="M40 120 C120 110 150 210 220 230 S300 330 250 380 S150 450 360 460" fill="none" stroke="${M}" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 9"/>`
+        + `<circle cx="40" cy="120" r="8" fill="${M}"/><circle cx="360" cy="460" r="10" fill="none" stroke="${M}" stroke-width="4"/>`
+        + `<text x="300" y="166" text-anchor="middle" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="46" fill="${I}">UF</text>`
+        + `<path d="M24 40 H170" stroke="${I}" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${24+i*18}" y="${52}" width="12" height="${14+i*4}" fill="${I}" opacity="${.35+i*.08}"/>`).join('')}`;
+    }
     case 'burbujas': {
       const b = [[120,330,70,'#ffd166'],[270,250,52,'#06d6a0'],[205,140,38,'#5ec8ff'],[320,400,34,'#ffffff'],[70,180,26,'#b388ff'],[330,110,20,'#ff9f43'],[160,440,22,'#06d6a0']];
       return b.map(([x,y,r,c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3"/>
@@ -461,7 +479,7 @@ function render(){
 
 function renderFilters(){
   const tipos = ['Todos', ...new Set(PROYECTOS.map(p => p.tipo))];
-  filters.hidden = tipos.length < 3;
+  filters.hidden = PROYECTOS.length < 4 || tipos.length < 3;
   filters.innerHTML = tipos.map(t => `<button type="button" aria-pressed="${t===actual}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 }
 
@@ -482,6 +500,7 @@ grid.addEventListener('click', e => {
     .filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   const lk = document.getElementById('d-link');
   lk.hidden = !p.enlace; if(p.enlace) lk.href = p.enlace;
+  lk.firstChild.textContent = (p.boton || 'Jugar ahora') + ' ';
   dlg.showModal();
   bubbles.scan();
 });
