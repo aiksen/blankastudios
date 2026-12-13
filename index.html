@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blankastudios</title>
-<meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle (la de Bubble Pop! tiene burbujas animadas que se pueden reventar), una sección sobre el estudio, noticias y contacto. Parecida a la web de un estudio de videojuegos o productora.">
+<meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, en español e inglés, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle (la de Bubble Pop! tiene burbujas animadas que se pueden reventar), una sección sobre el estudio, noticias y contacto. Parecida a la web de un estudio de videojuegos o productora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@700&family=Overpass:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,11 +23,17 @@ h1,h2,h3{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:112%;font-we
 /* Navegación */
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#050506ee,#05050600)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 Archivo,sans-serif;font-stretch:118%}
-.logo svg{width:28px;height:28px}
+.logo svg{width:28px;height:28px;flex:none}
 nav ul{display:flex;gap:clamp(12px,2.5vw,32px);list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;font-size:15px;color:var(--dim);padding:10px 0;display:inline-block}
 nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
-@media(max-width:620px){nav ul li:nth-child(n+3){display:none}}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--dim);min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav ul{align-items:center}
+@media(max-width:620px){nav ul li:nth-child(2),nav ul li:nth-child(3){display:none}}
+@media(max-width:460px){nav ul li:nth-child(1){display:none}}
 
 /* Portada */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;overflow:hidden;background:#07080b}
@@ -111,15 +117,16 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
 <body>
 
 <nav aria-label="Principal">
-  <a class="logo" href="#inicio" aria-label="Blankastudios, inicio">
+  <a class="logo" href="#inicio" aria-label="Blankastudios, inicio" data-i18n-aria="inicio">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="none" stroke="#f2f1ed" stroke-width="2.5"/><rect x="9" y="9" width="14" height="14" fill="#e8392b"/></svg>
     Blankastudios
   </a>
   <ul>
-    <li><a href="#proyectos">Proyectos</a></li>
-    <li><a href="#estudio">Estudio</a></li>
-    <li><a href="#noticias">Noticias</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#proyectos" data-i18n="nProy">Proyectos</a></li>
+    <li><a href="#estudio" data-i18n="nEst">Estudio</a></li>
+    <li><a href="#noticias" data-i18n="nNot">Noticias</a></li>
+    <li><a href="#contacto" data-i18n="nCon">Contacto</a></li>
+    <li class="lang" role="group" aria-label="Idioma" data-i18n-aria="idioma"><button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></li>
   </ul>
 </nav>
 
@@ -154,8 +161,8 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
   </svg>
   <div class="in">
     <h1>Blanka<br>studios</h1>
-    <p>Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.</p>
-    <a class="cta" href="#proyectos">Ver proyectos <i aria-hidden="true">→</i></a>
+    <p data-i18n="heroP">Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.</p>
+    <a class="cta" href="#proyectos"><span data-i18n="verProy">Ver proyectos</span> <i aria-hidden="true">→</i></a>
   </div>
 </header>
 
@@ -163,26 +170,26 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
   <section class="band" id="proyectos" aria-labelledby="h-proy">
     <div class="wrap">
       <div class="head">
-        <h2 id="h-proy">Proyectos</h2>
-        <p>Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.</p>
+        <h2 id="h-proy" data-i18n="nProy">Proyectos</h2>
+        <p data-i18n="proyP">Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.</p>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo" data-i18n-aria="filtrar"></div>
       <div class="grid" id="grid"></div>
-      <p class="note">Para añadir más proyectos, edita la lista PROYECTOS al final del archivo.</p>
+      <p class="note" data-i18n="nota">Para añadir más proyectos, edita la lista PROYECTOS al final del archivo.</p>
     </div>
   </section>
 
   <section class="band studio" id="estudio" aria-labelledby="h-est">
     <div class="wrap cols">
-      <h2 id="h-est">Hacemos obras que se sienten antes de entenderse.</h2>
+      <h2 id="h-est" data-i18n="estH">Hacemos obras que se sienten antes de entenderse.</h2>
       <div>
-        <p>Blankastudios nace como un lienzo en blanco: un espacio para probar ideas sin pedir permiso. Trabajamos en equipos pequeños, con dirección clara y mucho cuidado por el detalle.</p>
-        <p>Cada proyecto empieza con una sola imagen y una pregunta. Lo demás lo construimos alrededor.</p>
+        <p data-i18n="estP1">Blankastudios nace como un lienzo en blanco: un espacio para probar ideas sin pedir permiso. Trabajamos en equipos pequeños, con dirección clara y mucho cuidado por el detalle.</p>
+        <p data-i18n="estP2">Cada proyecto empieza con una sola imagen y una pregunta. Lo demás lo construimos alrededor.</p>
         <div class="disc">
-          <div><b>Videojuegos</b><span>Diseño, narrativa y prototipos</span></div>
-          <div><b>Audiovisual</b><span>Cortos, tráilers y piezas de marca</span></div>
-          <div><b>Dirección de arte</b><span>Mundos, personajes y estilo visual</span></div>
-          <div><b>Sonido</b><span>Música original y diseño sonoro</span></div>
+          <div><b data-i18n="d1">Videojuegos</b><span data-i18n="d1s">Diseño, narrativa y prototipos</span></div>
+          <div><b data-i18n="d2">Audiovisual</b><span data-i18n="d2s">Cortos, tráilers y piezas de marca</span></div>
+          <div><b data-i18n="d3">Dirección de arte</b><span data-i18n="d3s">Mundos, personajes y estilo visual</span></div>
+          <div><b data-i18n="d4">Sonido</b><span data-i18n="d4s">Música original y diseño sonoro</span></div>
         </div>
       </div>
     </div>
@@ -190,14 +197,14 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
 
   <section class="band" id="noticias" aria-labelledby="h-not">
     <div class="wrap">
-      <div class="head"><h2 id="h-not">Noticias</h2></div>
+      <div class="head"><h2 id="h-not" data-i18n="nNot">Noticias</h2></div>
       <ul class="news" id="news"></ul>
     </div>
   </section>
 
   <section class="band contact" id="contacto" aria-labelledby="h-con">
     <div class="wrap">
-      <h2 id="h-con">Hablemos.</h2>
+      <h2 id="h-con" data-i18n="conH">Hablemos.</h2>
       <div class="row">
         <a href="mailto:hola@blankastudios.com">hola@blankastudios.com</a>
         <a href="https://www.instagram.com/">Instagram</a>
@@ -210,18 +217,18 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
 
 <footer>
   <span>© <span id="yr">2026</span> Blankastudios</span>
-  <span>Hecho desde cero</span>
+  <span data-i18n="pie">Hecho desde cero</span>
 </footer>
 
 <dialog id="dlg" aria-labelledby="d-title">
-  <button class="x" id="dlg-x" aria-label="Cerrar">×</button>
+  <button class="x" id="dlg-x" aria-label="Cerrar" data-i18n-aria="cerrar">×</button>
   <div class="dl">
     <div class="art" id="d-art"></div>
     <div class="tx">
       <h3 id="d-title"></h3>
       <dl id="d-meta"></dl>
       <p id="d-desc"></p>
-      <a class="cta" id="d-link" href="#" hidden>Jugar ahora <i aria-hidden="true">→</i></a>
+      <a class="cta" id="d-link" href="#" hidden><span id="d-link-t">Jugar ahora</span> <i aria-hidden="true">→</i></a>
     </div>
   </div>
 </dialog>
@@ -236,23 +243,28 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
    motivo: burbujas | topo | sol | anillos | lineas | torre | grieta | ola
    enlace: dirección para jugar o ver el proyecto (opcional)
    boton: texto del botón del enlace (opcional, por defecto «Jugar ahora»)
+   en: los mismos textos en inglés (tipo, estado, rol, plataforma, desc, boton)
    destacado: true para que ocupe todo el ancho
    ============================================================ */
 const PROYECTOS = [
   {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego arcade', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Navegador, móvil y ordenador',
    desc:'Toca dos burbujas seguidas del mismo color para hacerlas explotar, pero si tocas un color distinto pierdes al instante. Encadena parejas rápidas para multiplicar tus puntos. Tiene modo normal y contrarreloj de 60 segundos, burbujas especiales (arcoíris, reloj, bomba y hielo) que aparecen al subir de nivel, ranking online de jugadores, música, y versión en español e inglés.',
    enlace:'https://aiksen.github.io/bubble-pop-game/',
+   en:{tipo:'Arcade game', estado:'Available', rol:'Design and development', plataforma:'Browser, mobile and desktop', boton:'Play now',
+       desc:'Tap two bubbles of the same color in a row to pop them, but tap a different color and you lose instantly. Chain quick pairs to multiply your score. Includes normal mode and a 60-second time attack, special bubbles (rainbow, clock, bomb and ice) that appear as you level up, online player rankings, music, and Spanish and English versions.'},
    c1:'#0b1026', c2:'#ff4d8d', motivo:'burbujas'},
   {titulo:'Calcula Chile', año:2026, tipo:'Herramienta web', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Web',
    desc:'Calculadoras de plata para Chile con la UF de hoy: crédito hipotecario, sueldo líquido, finiquito, jubilación e interés compuesto. La UF, la UTM y el dólar se actualizan solos cada mañana con datos del Banco Central y el SII. Sin registro, con fórmulas explicadas y resultados que se pueden compartir con un enlace.',
    enlace:'https://aiksen.github.io/calcula-chile/', boton:'Abrir calculadoras',
+   en:{tipo:'Web tool', estado:'Available', rol:'Design and development', plataforma:'Web', boton:'Open calculators',
+       desc:'Money calculators for Chile using today\'s UF: mortgage, net salary, severance pay, retirement and compound interest. The UF, UTM and dollar rate update automatically every morning with data from the Central Bank and the SII. No sign-up, formulas explained, and results you can share with a link.'},
    c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'}
 ];
 
 const NOTICIAS = [
-  {fecha:'2026-12-13', titulo:'Bubble Pop! ya se puede jugar gratis en el navegador', etiqueta:'Lanzamiento'},
-  {fecha:'2026-12-10', titulo:'Lanzamos Calcula Chile: calculadoras financieras con la UF del día', etiqueta:'Lanzamiento'},
-  {fecha:'2026-12-01', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio'}
+  {fecha:'2026-12-13', titulo:'Bubble Pop! ya se puede jugar gratis en el navegador', etiqueta:'Lanzamiento', en:{titulo:'Bubble Pop! is now free to play in your browser', etiqueta:'Launch'}},
+  {fecha:'2026-12-10', titulo:'Lanzamos Calcula Chile: calculadoras financieras con la UF del día', etiqueta:'Lanzamiento', en:{titulo:'We launched Calcula Chile: money calculators with today\'s UF', etiqueta:'Launch'}},
+  {fecha:'2026-12-01', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio', en:{titulo:'We opened the studio and a new website', etiqueta:'Studio'}}
 ];
 /* ============================================================ */
 
@@ -465,56 +477,113 @@ const bubbles = (() => {
   }};
 })();
 
+/* Textos fijos de la página en los dos idiomas */
+const TXT = {
+  es:{nProy:'Proyectos', nEst:'Estudio', nNot:'Noticias', nCon:'Contacto', idioma:'Idioma', inicio:'Blankastudios, inicio',
+    heroP:'Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.',
+    verProy:'Ver proyectos', proyP:'Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.',
+    nota:'Para añadir más proyectos, edita la lista PROYECTOS al final del archivo.', filtrar:'Filtrar por tipo', todos:'Todos',
+    estH:'Hacemos obras que se sienten antes de entenderse.',
+    estP1:'Blankastudios nace como un lienzo en blanco: un espacio para probar ideas sin pedir permiso. Trabajamos en equipos pequeños, con dirección clara y mucho cuidado por el detalle.',
+    estP2:'Cada proyecto empieza con una sola imagen y una pregunta. Lo demás lo construimos alrededor.',
+    d1:'Videojuegos', d1s:'Diseño, narrativa y prototipos', d2:'Audiovisual', d2s:'Cortos, tráilers y piezas de marca',
+    d3:'Dirección de arte', d3s:'Mundos, personajes y estilo visual', d4:'Sonido', d4s:'Música original y diseño sonoro',
+    conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
+    tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
+    juego:'Minijuego: toca dos burbujas del mismo color', titulo:'Blankastudios'},
+  en:{nProy:'Projects', nEst:'Studio', nNot:'News', nCon:'Contact', idioma:'Language', inicio:'Blankastudios, home',
+    heroP:'Independent creative studio. We tell stories through image, sound and interaction: games, short films and worlds that stay with you after the screen goes dark.',
+    verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
+    nota:'To add more projects, edit the PROYECTOS list at the end of the file.', filtrar:'Filter by type', todos:'All',
+    estH:'We make work you feel before you understand it.',
+    estP1:'Blankastudios began as a blank canvas: a place to try ideas without asking for permission. We work in small teams, with clear direction and great care for detail.',
+    estP2:'Every project starts with a single image and a question. We build everything else around it.',
+    d1:'Games', d1s:'Design, narrative and prototypes', d2:'Film and video', d2s:'Short films, trailers and brand pieces',
+    d3:'Art direction', d3s:'Worlds, characters and visual style', d4:'Sound', d4s:'Original music and sound design',
+    conH:'Let\'s talk.', pie:'Made from scratch', cerrar:'Close',
+    tipo:'Type', año:'Year', estado:'Status', rol:'Role', formato:'Format', jugar:'Play now',
+    juego:'Mini game: tap two bubbles of the same color', titulo:'Blankastudios'}
+};
+let lang = 'es';
+try { if(localStorage.getItem('bk-lang') === 'en') lang = 'en'; } catch(e) {}
+const t = k => TXT[lang][k] ?? TXT.es[k];
+const f = (o, k) => (lang !== 'es' && o.en && o.en[k]) || o[k];
+
 const grid = document.getElementById('grid');
 const filters = document.getElementById('filters');
 let actual = 'Todos';
+let abierto = null;
 
 function render(){
   grid.innerHTML = PROYECTOS.map((p,i) => ({p,i})).filter(({p}) => actual==='Todos' || p.tipo===actual).map(({p,i}) =>
-    `<button class="card${p.destacado && actual==='Todos' ? ' big':''}" data-i="${i}" aria-label="${esc(p.titulo)}, ${esc(p.tipo)}, ${esc(p.año)}">
+    `<button class="card${p.destacado && actual==='Todos' ? ' big':''}" data-i="${i}" aria-label="${esc(p.titulo)}, ${esc(f(p,'tipo'))}, ${esc(p.año)}">
       <div class="art">${cover(p)}</div>
-      <div class="meta"><h3>${esc(p.titulo)}</h3><small><span>${esc(p.tipo)} · ${esc(p.año)}</span><span class="st">${esc(p.estado)}</span></small></div>
+      <div class="meta"><h3>${esc(p.titulo)}</h3><small><span>${esc(f(p,'tipo'))} · ${esc(p.año)}</span><span class="st">${esc(f(p,'estado'))}</span></small></div>
     </button>`).join('');
+  grid.querySelectorAll('canvas.bp').forEach(c => c.setAttribute('aria-label', t('juego')));
 }
 
 function renderFilters(){
   const tipos = ['Todos', ...new Set(PROYECTOS.map(p => p.tipo))];
   filters.hidden = PROYECTOS.length < 4 || tipos.length < 3;
-  filters.innerHTML = tipos.map(t => `<button type="button" aria-pressed="${t===actual}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  filters.innerHTML = tipos.map(x => {
+    const lbl = x === 'Todos' ? t('todos') : f(PROYECTOS.find(p => p.tipo === x), 'tipo');
+    return `<button type="button" aria-pressed="${x===actual}" data-t="${esc(x)}">${esc(lbl)}</button>`;
+  }).join('');
 }
 
 filters.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
-  actual = b.dataset.t; renderFilters(); render(); bubbles.scan(); bubbles.scan();
+  actual = b.dataset.t; renderFilters(); render(); bubbles.scan();
 });
 
 const dlg = document.getElementById('dlg');
+function fillDialog(p, fresh){
+  if(fresh){ document.getElementById('d-art').innerHTML = cover(p); }
+  document.getElementById('d-title').textContent = p.titulo;
+  document.getElementById('d-desc').textContent = f(p,'desc');
+  document.getElementById('d-meta').innerHTML = [['tipo',f(p,'tipo')],['año',p.año],['estado',f(p,'estado')],['rol',f(p,'rol')],['formato',f(p,'plataforma')]]
+    .filter(r => r[1]).map(([k,v]) => `<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join('');
+  const lk = document.getElementById('d-link');
+  lk.hidden = !p.enlace; if(p.enlace) lk.href = p.enlace;
+  document.getElementById('d-link-t').textContent = f(p,'boton') || t('jugar');
+  dlg.querySelectorAll('canvas.bp').forEach(c => c.setAttribute('aria-label', t('juego')));
+}
 grid.addEventListener('click', e => {
   if(e.bpHit) return;
   const c = e.target.closest('.card'); if(!c) return;
-  const p = PROYECTOS[+c.dataset.i];
-  document.getElementById('d-art').innerHTML = cover(p);
-  document.getElementById('d-title').textContent = p.titulo;
-  document.getElementById('d-desc').textContent = p.desc;
-  document.getElementById('d-meta').innerHTML = [['Tipo',p.tipo],['Año',p.año],['Estado',p.estado],['Rol',p.rol],['Formato',p.plataforma]]
-    .filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
-  const lk = document.getElementById('d-link');
-  lk.hidden = !p.enlace; if(p.enlace) lk.href = p.enlace;
-  lk.firstChild.textContent = (p.boton || 'Jugar ahora') + ' ';
+  abierto = PROYECTOS[+c.dataset.i];
+  fillDialog(abierto, true);
   dlg.showModal();
   bubbles.scan();
 });
 document.getElementById('dlg-x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 
-const fmt = new Intl.DateTimeFormat('es', {day:'numeric', month:'short', year:'numeric'});
-document.getElementById('news').innerHTML = NOTICIAS.map(n => {
-  const [y,m,d] = n.fecha.split('-').map(Number);
-  return `<li><time datetime="${esc(n.fecha)}">${esc(fmt.format(new Date(y,m-1,d)))}</time><h3>${esc(n.titulo)}</h3><span>${esc(n.etiqueta)}</span></li>`;
-}).join('');
+function renderNews(){
+  const fmt = new Intl.DateTimeFormat(lang, {day:'numeric', month:'short', year:'numeric'});
+  document.getElementById('news').innerHTML = NOTICIAS.map(n => {
+    const [y,m,d] = n.fecha.split('-').map(Number);
+    return `<li><time datetime="${esc(n.fecha)}">${esc(fmt.format(new Date(y,m-1,d)))}</time><h3>${esc(f(n,'titulo'))}</h3><span>${esc(f(n,'etiqueta'))}</span></li>`;
+  }).join('');
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem('bk-lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  renderFilters(); render(); renderNews(); bubbles.scan();
+  if(abierto && dlg.open) fillDialog(abierto, false);
+}
+document.querySelector('.lang').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]'); if(b && b.dataset.lang !== lang) setLang(b.dataset.lang);
+});
 
 document.getElementById('yr').textContent = new Date().getFullYear();
-renderFilters(); render(); bubbles.scan();
+setLang(lang);
 }
 </script>
 </body>
