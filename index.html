@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:dark;--bg:#050506;--bg2:#0d0e11;--ink:#f2f1ed;--dim:#9a9ca3;--line:#24262c;--acc:#e8392b}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -158,11 +159,11 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
     <div class="wrap">
       <div class="head">
         <h2 id="h-proy">Proyectos</h2>
-        <p>Una selección de nuestro trabajo. Pulsa cualquier proyecto para ver la ficha completa.</p>
+        <p>Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
       <div class="grid" id="grid"></div>
-      <p class="note">Proyectos de ejemplo: cambia títulos, textos y colores en la lista PROYECTOS al final del archivo.</p>
+      <p class="note">Para añadir más proyectos, edita la lista PROYECTOS al final del archivo.</p>
     </div>
   </section>
 
@@ -226,35 +227,18 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
    tipo: categoría para los filtros
    estado: texto corto (En desarrollo, Publicado, Concepto…)
    c1 / c2: colores del fondo de la portada (arriba / abajo)
-   motivo: sol | anillos | lineas | torre | grieta | ola
+   motivo: burbujas | sol | anillos | lineas | torre | grieta | ola
    destacado: true para que ocupe todo el ancho
    ============================================================ */
 const PROYECTOS = [
-  {titulo:'Umbral', año:2026, tipo:'Videojuego', estado:'En desarrollo', rol:'Dirección, diseño y arte', plataforma:'PC y consolas',
-   desc:'Una aventura en tercera persona sobre cruzar un territorio que cambia cada vez que lo miras. Caminar es la mecánica principal; el silencio, el enemigo.',
-   c1:'#0c0f16', c2:'#6b2a22', motivo:'sol', destacado:true},
-  {titulo:'Marea negra', año:2025, tipo:'Cortometraje', estado:'Publicado', rol:'Guion y dirección', plataforma:'Festivales',
-   desc:'Doce minutos en un faro abandonado durante la última tormenta del año. Rodado con luz natural y una sola cámara.',
-   c1:'#07131a', c2:'#2f5d6b', motivo:'ola'},
-  {titulo:'Kilómetro cero', año:2025, tipo:'Videojuego', estado:'Prototipo', rol:'Diseño de sistemas', plataforma:'PC',
-   desc:'Un juego de reparto en un mundo vacío. Cada paquete que entregas reconstruye un trozo del mapa y de la memoria de alguien.',
-   c1:'#111111', c2:'#8a8576', motivo:'lineas'},
-  {titulo:'Eco de ceniza', año:2024, tipo:'Dirección de arte', estado:'Concepto', rol:'Arte conceptual', plataforma:'Libro de arte',
-   desc:'Exploración visual de una ciudad que arde lentamente desde hace cien años. Más de 60 ilustraciones y un mapa del mundo.',
-   c1:'#140a08', c2:'#c25a2c', motivo:'torre'},
-  {titulo:'Sin señal', año:2024, tipo:'Audiovisual', estado:'Publicado', rol:'Montaje y sonido', plataforma:'Videoclip',
-   desc:'Videoclip construido con imágenes de cámaras de seguridad y ruido analógico. Una historia de amor contada a través de interferencias.',
-   c1:'#0a0a0d', c2:'#3c3f4a', motivo:'grieta'},
-  {titulo:'Órbita', año:2023, tipo:'Videojuego', estado:'Publicado', rol:'Desarrollo completo', plataforma:'Web y móvil',
-   desc:'Pequeño juego de gravedad hecho en 48 horas que creció hasta tener 40 niveles. Fue nuestro primer proyecto como estudio.',
-   c1:'#06070c', c2:'#2a3350', motivo:'anillos'}
+  {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego', estado:'En desarrollo', rol:'Desarrollo completo', plataforma:'Móvil',
+   desc:'Un juego de puzles rápido y colorido: apunta, dispara y revienta burbujas del mismo color antes de que lleguen al suelo.',
+   c1:'#0b1030', c2:'#d8467a', motivo:'burbujas', destacado:true}
 ];
 
 const NOTICIAS = [
-  {fecha:'2026-11-28', titulo:'Primer tráiler de Umbral', etiqueta:'Proyecto'},
-  {fecha:'2026-10-14', titulo:'Marea negra, seleccionado en un festival de cortos', etiqueta:'Premios'},
-  {fecha:'2026-09-02', titulo:'Buscamos artista 3D para unirse al estudio', etiqueta:'Equipo'},
-  {fecha:'2026-06-20', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio'}
+  {fecha:'2026-12-13', titulo:'Bubble Pop! ya tiene página en nuestra web', etiqueta:'Proyecto'},
+  {fecha:'2026-12-01', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio'}
 ];
 /* ============================================================ */
 
@@ -286,6 +270,12 @@ function motif(m, light){
     case 'anillos': return `<circle cx="200" cy="230" r="54" fill="${L}"/><circle cx="214" cy="218" r="54" fill="#000" opacity=".35"/>
       ${[90,130,175].map((r,i)=>`<ellipse cx="200" cy="230" rx="${r*1.5}" ry="${r*.42}" stroke="${L}" stroke-opacity="${.6-i*.15}" stroke-width="2" fill="none" transform="rotate(-14 200 230)"/>`).join('')}
       <circle cx="80" cy="300" r="7" fill="${L}"/><circle cx="330" cy="160" r="4" fill="${L}"/>`;
+    case 'burbujas': {
+      const b = [[120,330,70,'#ffd23f'],[270,250,52,'#4ad0ff'],[205,140,38,'#7bff9e'],[320,400,34,'#ffffff'],[70,180,26,'#4ad0ff'],[330,110,20,'#ffd23f'],[160,440,22,'#7bff9e']];
+      return b.map(([x,y,r,c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3"/>
+        <path d="M${x-r*.55} ${y-r*.2} a${r*.6} ${r*.6} 0 0 1 ${r*.45} ${-r*.4}" stroke="#fff" stroke-width="${Math.max(3,r*.12)}" stroke-linecap="round" fill="none" opacity=".85"/>`).join('')
+        + `<g fill="#fff">${[[240,330],[255,312],[228,350],[262,348]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`;
+    }
   }
   return '';
 }
@@ -311,6 +301,7 @@ function render(){
 
 function renderFilters(){
   const tipos = ['Todos', ...new Set(PROYECTOS.map(p => p.tipo))];
+  filters.hidden = tipos.length < 3;
   filters.innerHTML = tipos.map(t => `<button type="button" aria-pressed="${t===actual}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 }
 
