@@ -92,7 +92,8 @@ dialog{border:0;padding:0;width:min(1100px,100vw - 32px);max-height:calc(100svh 
 dialog::backdrop{background:#000d}
 dialog .dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 dialog .art svg{width:100%;height:100%;aspect-ratio:4/5}
-dialog .tx{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+dialog .tx{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+dialog .cta{margin-top:6px}
 dialog h3{font-size:clamp(36px,5vw,64px)}
 dialog dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0;font-size:15px}
 dialog dt{color:var(--dim)}dialog dd{margin:0}
@@ -216,6 +217,7 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
       <h3 id="d-title"></h3>
       <dl id="d-meta"></dl>
       <p id="d-desc"></p>
+      <a class="cta" id="d-link" href="#" hidden>Jugar ahora <i aria-hidden="true">→</i></a>
     </div>
   </div>
 </dialog>
@@ -228,16 +230,18 @@ dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;
    estado: texto corto (En desarrollo, Publicado, Concepto…)
    c1 / c2: colores del fondo de la portada (arriba / abajo)
    motivo: burbujas | sol | anillos | lineas | torre | grieta | ola
+   enlace: dirección para jugar o ver el proyecto (opcional)
    destacado: true para que ocupe todo el ancho
    ============================================================ */
 const PROYECTOS = [
-  {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego', estado:'En desarrollo', rol:'Desarrollo completo', plataforma:'Móvil',
-   desc:'Un juego de puzles rápido y colorido: apunta, dispara y revienta burbujas del mismo color antes de que lleguen al suelo.',
-   c1:'#0b1030', c2:'#d8467a', motivo:'burbujas', destacado:true}
+  {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego arcade', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Navegador, móvil y ordenador',
+   desc:'Toca dos burbujas seguidas del mismo color para hacerlas explotar, pero si tocas un color distinto pierdes al instante. Encadena parejas rápidas para multiplicar tus puntos. Tiene modo normal y contrarreloj de 60 segundos, burbujas especiales (arcoíris, reloj, bomba y hielo) que aparecen al subir de nivel, ranking online de jugadores, música, y versión en español e inglés.',
+   enlace:'https://aiksen.github.io/bubble-pop-game/',
+   c1:'#0b1026', c2:'#ff4d8d', motivo:'burbujas', destacado:true}
 ];
 
 const NOTICIAS = [
-  {fecha:'2026-12-13', titulo:'Bubble Pop! ya tiene página en nuestra web', etiqueta:'Proyecto'},
+  {fecha:'2026-12-13', titulo:'Bubble Pop! ya se puede jugar gratis en el navegador', etiqueta:'Lanzamiento'},
   {fecha:'2026-12-01', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio'}
 ];
 /* ============================================================ */
@@ -271,7 +275,7 @@ function motif(m, light){
       ${[90,130,175].map((r,i)=>`<ellipse cx="200" cy="230" rx="${r*1.5}" ry="${r*.42}" stroke="${L}" stroke-opacity="${.6-i*.15}" stroke-width="2" fill="none" transform="rotate(-14 200 230)"/>`).join('')}
       <circle cx="80" cy="300" r="7" fill="${L}"/><circle cx="330" cy="160" r="4" fill="${L}"/>`;
     case 'burbujas': {
-      const b = [[120,330,70,'#ffd23f'],[270,250,52,'#4ad0ff'],[205,140,38,'#7bff9e'],[320,400,34,'#ffffff'],[70,180,26,'#4ad0ff'],[330,110,20,'#ffd23f'],[160,440,22,'#7bff9e']];
+      const b = [[120,330,70,'#ffd166'],[270,250,52,'#06d6a0'],[205,140,38,'#5ec8ff'],[320,400,34,'#ffffff'],[70,180,26,'#b388ff'],[330,110,20,'#ff9f43'],[160,440,22,'#06d6a0']];
       return b.map(([x,y,r,c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3"/>
         <path d="M${x-r*.55} ${y-r*.2} a${r*.6} ${r*.6} 0 0 1 ${r*.45} ${-r*.4}" stroke="#fff" stroke-width="${Math.max(3,r*.12)}" stroke-linecap="round" fill="none" opacity=".85"/>`).join('')
         + `<g fill="#fff">${[[240,330],[255,312],[228,350],[262,348]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`;
@@ -319,6 +323,8 @@ grid.addEventListener('click', e => {
   document.getElementById('d-desc').textContent = p.desc;
   document.getElementById('d-meta').innerHTML = [['Tipo',p.tipo],['Año',p.año],['Estado',p.estado],['Rol',p.rol],['Formato',p.plataforma]]
     .filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const lk = document.getElementById('d-link');
+  lk.hidden = !p.enlace; if(p.enlace) lk.href = p.enlace;
   dlg.showModal();
 });
 document.getElementById('dlg-x').addEventListener('click', () => dlg.close());
