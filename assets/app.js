@@ -26,11 +26,6 @@ const PROYECTOS = [
    c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'}
 ];
 
-const NOTICIAS = [
-  {fecha:'2026-12-13', titulo:'Bubble Pop! ya se puede jugar gratis en el navegador', etiqueta:'Lanzamiento', en:{titulo:'Bubble Pop! is now free to play in your browser', etiqueta:'Launch'}},
-  {fecha:'2026-12-10', titulo:'Lanzamos Calcula Chile: calculadoras financieras con la UF del día', etiqueta:'Lanzamiento', en:{titulo:'We launched Calcula Chile: money calculators with today\'s UF', etiqueta:'Launch'}},
-  {fecha:'2026-12-01', titulo:'Abrimos estudio y nueva web', etiqueta:'Estudio', en:{titulo:'We opened the studio and a new website', etiqueta:'Studio'}}
-];
 /* ============================================================ */
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -247,7 +242,7 @@ const bubbles = (() => {
 
 /* Textos fijos de la página en los dos idiomas */
 const TXT = {
-  es:{nProy:'Proyectos', nEst:'Estudio', nNot:'Noticias', nCon:'Contacto', idioma:'Idioma', inicio:'Blankastudios, inicio',
+  es:{nProy:'Proyectos', nEst:'Estudio', nCon:'Contacto', idioma:'Idioma', inicio:'Blankastudios, inicio',
     heroP:'Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.',
     verProy:'Ver proyectos', proyP:'Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.',
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
@@ -259,7 +254,7 @@ const TXT = {
     conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
     juego:'Minijuego: toca dos burbujas del mismo color', titulo:'Blankastudios'},
-  en:{nProy:'Projects', nEst:'Studio', nNot:'News', nCon:'Contact', idioma:'Language', inicio:'Blankastudios, home',
+  en:{nProy:'Projects', nEst:'Studio', nCon:'Contact', idioma:'Language', inicio:'Blankastudios, home',
     heroP:'Independent creative studio. We tell stories through image, sound and interaction: games, short films and worlds that stay with you after the screen goes dark.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
@@ -329,14 +324,6 @@ grid.addEventListener('click', e => {
 document.getElementById('dlg-x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 
-function renderNews(){
-  const fmt = new Intl.DateTimeFormat(lang, {day:'numeric', month:'short', year:'numeric'});
-  document.getElementById('news').innerHTML = NOTICIAS.map(n => {
-    const [y,m,d] = n.fecha.split('-').map(Number);
-    return `<li><time datetime="${esc(n.fecha)}">${esc(fmt.format(new Date(y,m-1,d)))}</time><h3>${esc(f(n,'titulo'))}</h3><span>${esc(f(n,'etiqueta'))}</span></li>`;
-  }).join('');
-}
-
 function setLang(l){
   lang = l;
   try { localStorage.setItem('bk-lang', l); } catch(e) {}
@@ -345,7 +332,7 @@ function setLang(l){
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   document.querySelectorAll('.lang button[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   document.getElementById('lang-cur').textContent = l.toUpperCase();
-  renderFilters(); render(); renderNews(); bubbles.scan();
+  renderFilters(); render(); bubbles.scan();
   if(abierto && dlg.open) fillDialog(abierto, false);
 }
 const langEl = document.getElementById('lang'), langBtn = document.getElementById('lang-btn');

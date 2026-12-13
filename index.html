@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blankastudios</title>
-<meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, en español e inglés, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle (la de Bubble Pop! tiene burbujas animadas que se pueden reventar), una sección sobre el estudio, noticias y contacto. Parecida a la web de un estudio de videojuegos o productora.">
+<meta name="claude:search" content="Web de portafolio del estudio creativo Blankastudios, en español e inglés, con estética cinematográfica oscura y tipografía grande. Muestra una portada ilustrada, una rejilla de proyectos con fichas que se abren en detalle (la de Bubble Pop! tiene burbujas animadas que se pueden reventar), una sección sobre el estudio y contacto. Parecida a la web de un estudio de videojuegos o productora.">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -20,7 +20,6 @@
   <ul>
     <li><a href="#proyectos" data-i18n="nProy">Proyectos</a></li>
     <li><a href="#estudio" data-i18n="nEst">Estudio</a></li>
-    <li><a href="#noticias" data-i18n="nNot">Noticias</a></li>
     <li><a href="#contacto" data-i18n="nCon">Contacto</a></li>
     <li class="lang" id="lang"><button type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma" data-i18n-aria="idioma"><span id="lang-cur">ES</span> <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="menu" id="lang-menu"><button type="button" data-lang="es" aria-pressed="true">ES <small>Español</small></button><button type="button" data-lang="en" aria-pressed="false">EN <small>English</small></button></div></li>
   </ul>
@@ -91,21 +90,16 @@
     </div>
   </section>
 
-  <section class="band" id="noticias" aria-labelledby="h-not">
-    <div class="wrap">
-      <div class="head"><h2 id="h-not" data-i18n="nNot">Noticias</h2></div>
-      <ul class="news" id="news"></ul>
-    </div>
-  </section>
-
   <section class="band contact" id="contacto" aria-labelledby="h-con">
     <div class="wrap">
       <h2 id="h-con" data-i18n="conH">Hablemos.</h2>
       <div class="row">
         <a href="mailto:hola@blankastudios.com">hola@blankastudios.com</a>
-        <a href="https://www.instagram.com/" rel="noopener noreferrer">Instagram</a>
-        <a href="https://x.com/" rel="noopener noreferrer">X</a>
-        <a href="https://www.youtube.com/" rel="noopener noreferrer">YouTube</a>
+        <ul class="social">
+          <li><a href="https://www.instagram.com/" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
+          <li><a href="https://www.youtube.com/" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></li>
+          <li><a href="https://x.com/" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zM17.6 20.6h2L6.5 3.2H4.3z" fill="currentColor" transform="translate(3 3) scale(.75)"/></svg></a></li>
+        </ul>
       </div>
     </div>
   </section>
