@@ -1,10 +1,10 @@
 # Blankastudios
 
-Web de portafolio del estudio. Es un sitio estático de un solo archivo (`index.html`), sin dependencias ni paso de compilación.
+Web de portafolio del estudio. Es un sitio estático (`index.html`, `assets/` y `fonts/`), sin dependencias ni paso de compilación. Ver [SECURITY.md](SECURITY.md).
 
 ## Editar proyectos y noticias
 
-Abre `index.html` y busca el bloque **EDITA AQUÍ TUS PROYECTOS** cerca del final. Ahí están las listas `PROYECTOS` y `NOTICIAS`:
+Abre `assets/app.js` y busca el bloque **EDITA AQUÍ TUS PROYECTOS** cerca del final. Ahí están las listas `PROYECTOS` y `NOTICIAS`:
 
 - `titulo`, `año`, `tipo`, `estado`, `rol`, `plataforma`, `desc`: textos de la ficha.
 - `c1` / `c2`: colores del fondo de la portada (arriba / abajo).
@@ -13,7 +13,7 @@ Abre `index.html` y busca el bloque **EDITA AQUÍ TUS PROYECTOS** cerca del fina
 
 ## Verla en local
 
-Abre `index.html` en el navegador.
+Sirve la carpeta con un servidor local, por ejemplo `python3 -m http.server`, y abre http://localhost:8000. La política de seguridad no deja cargar los archivos con `file://` en algunos navegadores.
 
 ## Publicar
 
