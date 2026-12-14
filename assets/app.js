@@ -67,9 +67,8 @@ function motif(m, light){
         + (hot ? '' : `<circle cx="${x+18}" cy="${y+18}" r="5" fill="${M}"/>`)
         + `<text x="${hot ? x + w/2 : x+31}" y="${y+23}" ${hot ? 'text-anchor="middle"' : ''} font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="${t.length > 16 ? 13 : 14.5}" fill="${hot ? '#ffffff' : I}">${esc(t)}</text>`;
       return rings.map(([x,y,rs]) => rs.map((r,i) => `<path d="M${x-r} ${y} C${x-r} ${y-r*.8} ${x+r*.7} ${y-r*1.05} ${x+r} ${y-r*.1} S${x+r*.4} ${y+r*.95} ${x-r*.2} ${y+r*.85} S${x-r} ${y+r*.4} ${x-r} ${y}Z" fill="none" stroke="${B}" stroke-opacity="${.5-i*.08}" stroke-width="1.3"/>`).join('')).join('')
-        + `<text x="24" y="154" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="52" fill="${I}">UF</text>`
-        + `<text x="112" y="132" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="14" fill="${I}">${en ? 'UF · UTM · dollar' : 'UF · UTM · dólar'}</text>`
-        + `<text x="112" y="151" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="13" fill="${B}">${en ? 'updated every morning' : 'al día, cada mañana'}</text>`
+        + `<text x="24" y="134" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="18" fill="${I}">${en ? 'UF · UTM · dollar' : 'UF · UTM · dólar'}</text>`
+        + `<text x="24" y="155" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="14" fill="${B}">${en ? 'updated every morning' : 'al día, cada mañana'}</text>`
         + `<path class="ruta" d="M24 170 H376" stroke="${M}" stroke-width="2.5" stroke-dasharray="8 7"/>`
         + pill(24, 184, 170, calc[0]) + pill(206, 184, 170, calc[1])
         + pill(24, 228, 170, calc[2]) + pill(206, 228, 170, calc[3])
