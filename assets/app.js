@@ -58,13 +58,22 @@ function motif(m, light){
       <circle cx="80" cy="300" r="7" fill="${L}"/><circle cx="330" cy="160" r="4" fill="${L}"/>`;
     case 'topo': {
       const B = '#a8551b', M = '#d6127e', I = '#13242e';
-      const rings = [[300,150,[40,75,110,150,195]],[90,390,[30,60,95,135]]];
-      return `<rect width="400" height="500" fill="#fbfbf2" opacity=".0"/>`
-        + rings.map(([x,y,rs]) => rs.map((r,i) => `<path d="M${x-r} ${y} C${x-r} ${y-r*.8} ${x+r*.7} ${y-r*1.05} ${x+r} ${y-r*.1} S${x+r*.4} ${y+r*.95} ${x-r*.2} ${y+r*.85} S${x-r} ${y+r*.4} ${x-r} ${y}Z" fill="${i===rs.length-1?'#fbfbf2':'none'}" fill-opacity=".35" stroke="${B}" stroke-opacity="${.85-i*.12}" stroke-width="${i===0?2.2:1.4}"/>`).join('')).join('')
-        + `<path class="ruta" d="M40 120 C120 110 150 210 220 230 S300 330 250 380 S150 450 360 460" fill="none" stroke="${M}" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 9"/>`
-        + `<circle cx="40" cy="120" r="8" fill="${M}"/><circle cx="360" cy="460" r="10" fill="none" stroke="${M}" stroke-width="4"/>`
-        + `<text x="300" y="166" text-anchor="middle" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="46" fill="${I}">UF</text>`
-        + `<path d="M24 40 H170" stroke="${I}" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${24+i*18}" y="${52}" width="12" height="${14+i*4}" fill="${I}" opacity="${.35+i*.08}"/>`).join('')}`;
+      const en = typeof lang !== 'undefined' && lang === 'en';
+      const calc = en
+        ? ['Net salary','Severance pay','Mortgage','Retirement','Compound interest']
+        : ['Sueldo líquido','Finiquito','Crédito hipotecario','Jubilación','Interés compuesto'];
+      const rings = [[320,120,[40,75,110,150,195]],[70,420,[30,60,95,135]]];
+      const pill = (x, y, w, t, hot) => `<rect x="${x}" y="${y}" width="${w}" height="36" rx="18" fill="${hot ? M : '#ffffff'}" stroke="${hot ? M : I}" stroke-width="1.5"/>`
+        + (hot ? '' : `<circle cx="${x+18}" cy="${y+18}" r="5" fill="${M}"/>`)
+        + `<text x="${hot ? x + w/2 : x+31}" y="${y+23}" ${hot ? 'text-anchor="middle"' : ''} font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="${t.length > 16 ? 13 : 14.5}" fill="${hot ? '#ffffff' : I}">${esc(t)}</text>`;
+      return rings.map(([x,y,rs]) => rs.map((r,i) => `<path d="M${x-r} ${y} C${x-r} ${y-r*.8} ${x+r*.7} ${y-r*1.05} ${x+r} ${y-r*.1} S${x+r*.4} ${y+r*.95} ${x-r*.2} ${y+r*.85} S${x-r} ${y+r*.4} ${x-r} ${y}Z" fill="none" stroke="${B}" stroke-opacity="${.5-i*.08}" stroke-width="1.3"/>`).join('')).join('')
+        + `<text x="24" y="154" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="52" fill="${I}">UF</text>`
+        + `<text x="112" y="132" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="14" fill="${I}">${en ? 'UF · UTM · dollar' : 'UF · UTM · dólar'}</text>`
+        + `<text x="112" y="151" font-family="Overpass, Archivo, sans-serif" font-weight="800" font-size="13" fill="${B}">${en ? 'updated every morning' : 'al día, cada mañana'}</text>`
+        + `<path class="ruta" d="M24 170 H376" stroke="${M}" stroke-width="2.5" stroke-dasharray="8 7"/>`
+        + pill(24, 184, 170, calc[0]) + pill(206, 184, 170, calc[1])
+        + pill(24, 228, 170, calc[2]) + pill(206, 228, 170, calc[3])
+        + pill(24, 272, 170, calc[4]) + pill(206, 272, 170, en ? 'Calculate →' : 'Calcular →', true);
     }
     case 'burbujas': {
       const b = [[120,330,70,'#ffd166'],[270,250,52,'#06d6a0'],[205,140,38,'#5ec8ff'],[320,400,34,'#ffffff'],[70,180,26,'#b388ff'],[330,110,20,'#ff9f43'],[160,440,22,'#06d6a0']];
