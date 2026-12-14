@@ -242,25 +242,17 @@ const bubbles = (() => {
 
 /* Textos fijos de la página en los dos idiomas */
 const TXT = {
-  es:{nProy:'Proyectos', nEst:'Estudio', nCon:'Contacto', idioma:'Idioma', inicio:'Blanka Studios, inicio',
+  es:{nProy:'Proyectos', nCon:'Contacto', idioma:'Idioma', inicio:'Blanka Studios, inicio',
     heroP:'Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.',
     verProy:'Ver proyectos', proyP:'Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.',
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
-    estP1:'Blanka Studios nace como un lienzo en blanco: un espacio para probar ideas sin pedir permiso. Trabajamos en equipos pequeños, con dirección clara y mucho cuidado por el detalle.',
-    estP2:'Cada proyecto empieza con una sola imagen y una pregunta. Lo demás lo construimos alrededor.',
-    d1:'Videojuegos', d1s:'Diseño, narrativa y prototipos', d2:'Audiovisual', d2s:'Cortos, tráilers y piezas de marca',
-    d3:'Dirección de arte', d3s:'Mundos, personajes y estilo visual', d4:'Sonido', d4s:'Música original y diseño sonoro',
     conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
     juego:'Minijuego: toca dos burbujas del mismo color', titulo:'Blanka Studios'},
-  en:{nProy:'Projects', nEst:'Studio', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
+  en:{nProy:'Projects', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
     heroP:'Independent creative studio. We tell stories through image, sound and interaction: games, short films and worlds that stay with you after the screen goes dark.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
-    estP1:'Blanka Studios began as a blank canvas: a place to try ideas without asking for permission. We work in small teams, with clear direction and great care for detail.',
-    estP2:'Every project starts with a single image and a question. We build everything else around it.',
-    d1:'Games', d1s:'Design, narrative and prototypes', d2:'Film and video', d2s:'Short films, trailers and brand pieces',
-    d3:'Art direction', d3s:'Worlds, characters and visual style', d4:'Sound', d4s:'Original music and sound design',
     conH:'Let\'s talk.', pie:'Made from scratch', cerrar:'Close',
     tipo:'Type', año:'Year', estado:'Status', rol:'Role', formato:'Format', jugar:'Play now',
     juego:'Mini game: tap two bubbles of the same color', titulo:'Blanka Studios'}

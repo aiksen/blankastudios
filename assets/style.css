@@ -30,7 +30,6 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 @media(hover:hover){.lang:hover .menu{display:block}.lang:hover #lang-btn svg{transform:rotate(180deg)}}
 #lang-btn:focus-visible,.menu button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 nav ul{align-items:center}
-@media(max-width:620px){nav ul li:nth-child(2){display:none}}
 @media(max-width:460px){nav ul li:nth-child(1){display:none}.logo{font-size:17px}}
 
 /* Portada */
@@ -68,18 +67,6 @@ nav ul{align-items:center}
 .card.big .art{aspect-ratio:21/9}
 @media(max-width:700px){.card.big .art{aspect-ratio:4/5}}
 .note{color:var(--dim);font-size:13px;margin-top:20px}
-
-/* Estudio */
-.studio{background:var(--ink);color:var(--bg)}
-.studio .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
-.studio .cols p{font-size:clamp(18px,1.7vw,22px);line-height:1.5}
-.studio h2{font-size:clamp(36px,5.2vw,72px)}
-.studio p{font-size:17px;max-width:36em;margin:0 0 18px}
-.disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:0;border-top:2px solid var(--bg)}
-.disc div{padding:18px 0;border-bottom:1px solid #0002}
-.disc b{display:block;font:800 22px/1.1 Archivo,sans-serif;font-stretch:112%}
-.disc span{font-size:15px;color:#44464d}
-@media(max-width:760px){.studio .cols{grid-template-columns:1fr}}
 
 /* Contacto */
 .contact{position:relative;overflow:hidden;background:#0a0b0e}
