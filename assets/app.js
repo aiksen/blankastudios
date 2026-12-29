@@ -5,7 +5,7 @@
    tipo: categoría para los filtros
    estado: texto corto (En desarrollo, Publicado, Concepto…)
    c1 / c2: colores del fondo de la portada (arriba / abajo)
-   motivo: burbujas | topo | sol | anillos | lineas | torre | grieta | ola
+   motivo: burbujas | topo | imagen (con img:'img/archivo.png') | sol | anillos | lineas | torre | grieta | ola
    enlace: dirección para jugar o ver el proyecto (opcional)
    boton: texto del botón del enlace (opcional, por defecto «Jugar ahora»)
    en: los mismos textos en inglés (tipo, estado, rol, plataforma, desc, boton)
@@ -23,7 +23,13 @@ const PROYECTOS = [
    enlace:'https://aiksen.github.io/calcula-chile/', boton:'Abrir calculadoras',
    en:{tipo:'Web tool', estado:'Available', rol:'Design and development', plataforma:'Web', boton:'Open calculators',
        desc:'Money calculators for Chile using today\'s UF: mortgage, net salary, severance pay, retirement and compound interest. The UF, UTM and dollar rate update automatically every morning with data from the Central Bank and the SII. No sign-up, formulas explained, and results you can share with a link.'},
-   c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'}
+   c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'},
+  {titulo:'Catering con Todo', año:2026, tipo:'Sitio web', estado:'En desarrollo', rol:'Diseño y desarrollo web', plataforma:'Web',
+   desc:'Web de presentación para una empresa de catering de Santiago de Chile que cocina para matrimonios, empresas, cumpleaños y eventos privados. Muestra cómo trabajan, sus trabajos y clientes, y un formulario que prepara la cotización para enviarla por Instagram.',
+   enlace:'https://aiksen.github.io/catering-con-todo/', boton:'Ver sitio',
+   en:{tipo:'Website', estado:'In progress', rol:'Web design and development', plataforma:'Web', boton:'Visit site',
+       desc:'Showcase website for a catering company in Santiago, Chile, that cooks for weddings, companies, birthdays and private events. It shows how they work, their past events and clients, and a form that prepares a quote to send through Instagram.'},
+   c1:'#0d0e10', c2:'#0d0e10', motivo:'imagen', img:'img/catering-con-todo.png'}
 ];
 
 /* ============================================================ */
@@ -56,6 +62,7 @@ function motif(m, light){
     case 'anillos': return `<circle cx="200" cy="230" r="54" fill="${L}"/><circle cx="214" cy="218" r="54" fill="#000" opacity=".35"/>
       ${[90,130,175].map((r,i)=>`<ellipse cx="200" cy="230" rx="${r*1.5}" ry="${r*.42}" stroke="${L}" stroke-opacity="${.6-i*.15}" stroke-width="2" fill="none" transform="rotate(-14 200 230)"/>`).join('')}
       <circle cx="80" cy="300" r="7" fill="${L}"/><circle cx="330" cy="160" r="4" fill="${L}"/>`;
+    case 'imagen': return '';
     case 'topo': {
       const B = '#a8551b', M = '#d6127e', I = '#13242e';
       const en = typeof lang !== 'undefined' && lang === 'en';
@@ -91,7 +98,7 @@ function cover(p){
   const id = 'g' + (uid++);
   return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col(p.c1)}"/><stop offset="1" stop-color="${col(p.c2)}"/></linearGradient></defs>
-    <rect width="400" height="500" fill="url(#${id})"/>${p.motivo==='burbujas' ? '' : motif(p.motivo, '#f4ece0')}</svg>`
+    <rect width="400" height="500" fill="url(#${id})"/>${p.motivo==='burbujas' ? '' : motif(p.motivo, '#f4ece0')}${p.motivo==='imagen' && /^img\/[\w.-]+$/.test(p.img || '') ? `<image href="${p.img}" x="90" y="130" width="220" height="220" preserveAspectRatio="xMidYMid meet"/>` : ''}</svg>`
     + (p.motivo==='burbujas' ? '<canvas class="bp" aria-label="Minijuego: toca dos burbujas del mismo color"></canvas>' : '');
 }
 

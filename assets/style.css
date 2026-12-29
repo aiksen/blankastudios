@@ -51,16 +51,17 @@ nav ul{align-items:center}
 .filters button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .filters button:focus-visible,.card:focus-visible,.cta:focus-visible,dialog button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
-.card{all:unset;cursor:pointer;display:block;position:relative;background:var(--bg2)}
-.card .art{aspect-ratio:5/4;overflow:hidden}
-@media(max-width:700px){.card .art{aspect-ratio:4/5}}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;position:relative;background:var(--bg2);border:1px solid var(--line)}
+.card:hover{border-color:#3a3d45}
+.card .art{aspect-ratio:4/3;overflow:hidden}
+@media(max-width:700px){.card .art{aspect-ratio:1/1}}
 .art{position:relative}
 .ruta{animation:ruta 1.6s linear infinite}@keyframes ruta{to{stroke-dashoffset:-38}}
 .art canvas.bp{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
 .card .art svg{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art svg,.card:focus-visible .art svg{transform:scale(1.05)}
-.card .meta{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(#0000,#000c 60%)}
-.card h3{font-size:clamp(28px,3vw,38px)}
+.card .meta{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.card h3{font-size:clamp(26px,2.6vw,34px)}
 .card small{display:flex;justify-content:space-between;gap:12px;color:#c4c5ca;font-size:14px;margin-top:8px}
 .card .st{color:var(--acc)}
 .card.big{grid-column:1/-1}
