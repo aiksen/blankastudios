@@ -263,14 +263,14 @@ const TXT = {
     heroP:'Creamos juegos para móviles y soluciones digitales para tu negocio. Tú traes la idea, nosotros le damos vida.',
     verProy:'Ver proyectos', proyP:'Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.',
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
-    conH:'Hablemos.', cerrar:'Cerrar',
+    conH:'Hablemos.', chile:'Hecho en Chile', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
     juego:'Minijuego: toca dos burbujas del mismo color', privado:'Nuevo proyecto en desarrollo', privadoNota:'Nuevo proyecto en desarrollo. Muy pronto podrás verlo.', titulo:'Blanka Studios'},
   en:{nProy:'Projects', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
     heroP:'We make mobile games and digital solutions for your business. You bring the idea, we bring it to life.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
-    conH:'Let\'s talk.', cerrar:'Close',
+    conH:'Let\'s talk.', chile:'Made in Chile', cerrar:'Close',
     tipo:'Type', año:'Year', estado:'Status', rol:'Role', formato:'Format', jugar:'Play now',
     juego:'Mini game: tap two bubbles of the same color', privado:'New project in development', privadoNota:'New project in development. Coming soon.', titulo:'Blanka Studios'}
 };
