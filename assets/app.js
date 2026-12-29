@@ -9,6 +9,7 @@
    enlace: dirección para jugar o ver el proyecto (opcional)
    boton: texto del botón del enlace (opcional, por defecto «Jugar ahora»)
    en: los mismos textos en inglés (tipo, estado, rol, plataforma, desc, boton)
+   privado: true para mostrarlo con candado y sin enlace
    destacado: true para que ocupe todo el ancho
    ============================================================ */
 const PROYECTOS = [
@@ -24,16 +25,17 @@ const PROYECTOS = [
    en:{tipo:'Web tool', estado:'Available', rol:'Design and development', plataforma:'Web', boton:'Open calculators',
        desc:'Money calculators for Chile using today\'s UF: mortgage, net salary, severance pay, retirement and compound interest. The UF, UTM and dollar rate update automatically every morning with data from the Central Bank and the SII. No sign-up, formulas explained, and results you can share with a link.'},
    c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'},
-  {titulo:'Catering con Todo', año:2026, tipo:'Sitio web', estado:'En desarrollo', rol:'Diseño y desarrollo web', plataforma:'Web',
+  {titulo:'Catering con Todo', año:2026, tipo:'Sitio web', estado:'Privado', rol:'Diseño y desarrollo web', plataforma:'Web',
    desc:'Web de presentación para una empresa de catering de Santiago de Chile que cocina para matrimonios, empresas, cumpleaños y eventos privados. Muestra cómo trabajan, sus trabajos y clientes, y un formulario que prepara la cotización para enviarla por Instagram.',
-   enlace:'https://aiksen.github.io/catering-con-todo/', boton:'Ver sitio',
-   en:{tipo:'Website', estado:'In progress', rol:'Web design and development', plataforma:'Web', boton:'Visit site',
+   privado:true,
+   en:{tipo:'Website', estado:'Private', rol:'Web design and development', plataforma:'Web',
        desc:'Showcase website for a catering company in Santiago, Chile, that cooks for weddings, companies, birthdays and private events. It shows how they work, their past events and clients, and a form that prepares a quote to send through Instagram.'},
    c1:'#0d0e10', c2:'#0d0e10', motivo:'imagen', img:'img/catering-con-todo.png'}
 ];
 
 /* ============================================================ */
 
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let uid = 0;
 
@@ -263,14 +265,14 @@ const TXT = {
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
     conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
-    juego:'Minijuego: toca dos burbujas del mismo color', titulo:'Blanka Studios'},
+    juego:'Minijuego: toca dos burbujas del mismo color', privado:'Proyecto privado', privadoNota:'Proyecto privado: no está disponible al público.', titulo:'Blanka Studios'},
   en:{nProy:'Projects', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
     heroP:'Independent creative studio. We tell stories through image, sound and interaction: games, short films and worlds that stay with you after the screen goes dark.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
     conH:'Let\'s talk.', pie:'Made from scratch', cerrar:'Close',
     tipo:'Type', año:'Year', estado:'Status', rol:'Role', formato:'Format', jugar:'Play now',
-    juego:'Mini game: tap two bubbles of the same color', titulo:'Blanka Studios'}
+    juego:'Mini game: tap two bubbles of the same color', privado:'Private project', privadoNota:'Private project: not publicly available.', titulo:'Blanka Studios'}
 };
 let lang = 'es';
 try { if(localStorage.getItem('bk-lang') === 'en') lang = 'en'; } catch(e) {}
@@ -285,7 +287,7 @@ let abierto = null;
 function render(){
   grid.innerHTML = PROYECTOS.map((p,i) => ({p,i})).filter(({p}) => actual==='Todos' || p.tipo===actual).map(({p,i}) =>
     `<button class="card${p.destacado && actual==='Todos' ? ' big':''}" data-i="${i}" aria-label="${esc(p.titulo)}, ${esc(f(p,'tipo'))}, ${esc(p.año)}">
-      <div class="art">${cover(p)}</div>
+      <div class="art">${cover(p)}${p.privado ? `<span class="lock" title="${esc(t('privado'))}">${LOCK}</span>` : ''}</div>
       <div class="meta"><h3>${esc(p.titulo)}</h3><small><span>${esc(f(p,'tipo'))} · ${esc(p.año)}</span><span class="st">${esc(f(p,'estado'))}</span></small></div>
     </button>`).join('');
   grid.querySelectorAll('canvas.bp').forEach(c => c.setAttribute('aria-label', t('juego')));
@@ -313,7 +315,9 @@ function fillDialog(p, fresh){
   document.getElementById('d-meta').innerHTML = [['tipo',f(p,'tipo')],['año',p.año],['estado',f(p,'estado')],['rol',f(p,'rol')],['formato',f(p,'plataforma')]]
     .filter(r => r[1]).map(([k,v]) => `<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join('');
   const lk = document.getElementById('d-link');
-  const ok = typeof p.enlace === 'string' && /^https:\/\//.test(p.enlace);
+  const ok = !p.privado && typeof p.enlace === 'string' && /^https:\/\//.test(p.enlace);
+  const nota = document.getElementById('d-priv');
+  nota.hidden = !p.privado; nota.lastChild.textContent = ' ' + t('privadoNota');
   lk.hidden = !ok; lk.href = ok ? p.enlace : '#';
   document.getElementById('d-link-t').textContent = f(p,'boton') || t('jugar');
   dlg.querySelectorAll('canvas.bp').forEach(c => c.setAttribute('aria-label', t('juego')));

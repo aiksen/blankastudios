@@ -64,6 +64,10 @@ nav ul{align-items:center}
 .card h3{font-size:clamp(26px,2.6vw,34px)}
 .card small{display:flex;justify-content:space-between;gap:12px;color:#c4c5ca;font-size:14px;margin-top:8px}
 .card .st{color:var(--acc)}
+.lock{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:40px;height:40px;background:#050506d9;border:1px solid var(--line);color:var(--ink)}
+.lock svg{width:18px;height:18px}
+.priv{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:15px}
+.priv svg{width:16px;height:16px;flex:none;color:var(--acc)}
 .card.big{grid-column:1/-1}
 .card.big .art{aspect-ratio:21/9}
 @media(max-width:700px){.card.big .art{aspect-ratio:4/5}}
