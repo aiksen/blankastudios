@@ -260,14 +260,14 @@ const bubbles = (() => {
 /* Textos fijos de la página en los dos idiomas */
 const TXT = {
   es:{nProy:'Proyectos', nCon:'Contacto', idioma:'Idioma', inicio:'Blanka Studios, inicio',
-    heroP:'Estudio creativo independiente. Contamos historias con imagen, sonido e interacción: juegos, cortos y mundos que se quedan contigo después de apagar la pantalla.',
+    heroP:'Creamos videojuegos con alma y webs que hacen crecer tu negocio. Tú traes la idea, nosotros le damos vida.',
     verProy:'Ver proyectos', proyP:'Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.',
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
     conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
     juego:'Minijuego: toca dos burbujas del mismo color', privado:'Nuevo proyecto en desarrollo', privadoNota:'Nuevo proyecto en desarrollo. Muy pronto podrás verlo.', titulo:'Blanka Studios'},
   en:{nProy:'Projects', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
-    heroP:'Independent creative studio. We tell stories through image, sound and interaction: games, short films and worlds that stay with you after the screen goes dark.',
+    heroP:'We make games with soul and websites that grow your business. You bring the idea, we bring it to life.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
     conH:'Let\'s talk.', pie:'Made from scratch', cerrar:'Close',
