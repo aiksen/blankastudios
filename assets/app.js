@@ -9,14 +9,16 @@
    enlace: dirección para jugar o ver el proyecto (opcional)
    boton: texto del botón del enlace (opcional, por defecto «Jugar ahora»)
    en: los mismos textos en inglés (tipo, estado, rol, plataforma, desc, boton)
+   nota: aviso corto que aparece en la ficha (opcional)
    privado: true para mostrarlo con candado y sin enlace
    destacado: true para que ocupe todo el ancho
    ============================================================ */
 const PROYECTOS = [
-  {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego arcade', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Navegador, móvil y ordenador',
+  {titulo:'Bubble Pop!', año:2026, tipo:'Videojuego arcade', estado:'Versión jugable',
+   nota:'Ya puedes jugarlo gratis desde el navegador. Aún no está publicado en App Store ni Google Play.', rol:'Diseño y desarrollo', plataforma:'Navegador, móvil y ordenador',
    desc:'Toca dos burbujas seguidas del mismo color para hacerlas explotar, pero si tocas un color distinto pierdes al instante. Encadena parejas rápidas para multiplicar tus puntos. Tiene modo normal y contrarreloj de 60 segundos, burbujas especiales (arcoíris, reloj, bomba y hielo) que aparecen al subir de nivel, ranking online de jugadores, música, y versión en español e inglés.',
    enlace:'https://aiksen.github.io/bubble-pop-game/',
-   en:{tipo:'Arcade game', estado:'Available', rol:'Design and development', plataforma:'Browser, mobile and desktop', boton:'Play now',
+   en:{tipo:'Arcade game', estado:'Playable version', nota:'You can already play it free in your browser. Not yet published on the App Store or Google Play.', rol:'Design and development', plataforma:'Browser, mobile and desktop', boton:'Play now',
        desc:'Tap two bubbles of the same color in a row to pop them, but tap a different color and you lose instantly. Chain quick pairs to multiply your score. Includes normal mode and a 60-second time attack, special bubbles (rainbow, clock, bomb and ice) that appear as you level up, online player rankings, music, and Spanish and English versions.'},
    c1:'#0b1026', c2:'#ff4d8d', motivo:'burbujas'},
   {titulo:'Calcula Chile', año:2026, tipo:'Herramienta web', estado:'Disponible', rol:'Diseño y desarrollo', plataforma:'Web',
@@ -316,6 +318,8 @@ function fillDialog(p, fresh){
     .filter(r => r[1]).map(([k,v]) => `<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join('');
   const lk = document.getElementById('d-link');
   const ok = !p.privado && typeof p.enlace === 'string' && /^https:\/\//.test(p.enlace);
+  const info = document.getElementById('d-nota');
+  info.hidden = !p.nota; info.lastChild.textContent = ' ' + (f(p,'nota') || '');
   const nota = document.getElementById('d-priv');
   nota.hidden = !p.privado; nota.lastChild.textContent = ' ' + t('privadoNota');
   lk.hidden = !ok; lk.href = ok ? p.enlace : '#';
