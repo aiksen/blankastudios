@@ -13,12 +13,12 @@ Si esa opción no está disponible, abre un issue sin incluir detalles que permi
 - **Sin formularios, cookies ni datos personales**. Solo se guarda el idioma elegido en el navegador del visitante.
 - `/.well-known/security.txt` indica cómo reportar problemas.
 
-## Límites de GitHub Pages
+## Cabeceras del servidor
 
-GitHub Pages sirve siempre por HTTPS (activa "Enforce HTTPS" en Settings → Pages), pero no permite cabeceras HTTP propias.
-Para añadir `Strict-Transport-Security`, `X-Frame-Options` / `frame-ancestors` (protección contra clickjacking),
-`Permissions-Policy` y `X-Content-Type-Options` hace falta un dominio propio detrás de un proxy como Cloudflare,
-o mover el sitio a Netlify o Cloudflare Pages, que leen un archivo `_headers`.
+La web se sirve desde Cloudflare Pages en https://blankastudios.com, que aplica el archivo `_headers`:
+CSP con `frame-ancestors 'none'` y `X-Frame-Options: DENY` (contra clickjacking), `Strict-Transport-Security`,
+`X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` y `Cross-Origin-Opener-Policy`.
+Si cambias la CSP, cámbiala a la vez en `_headers` y en la etiqueta `<meta>` de `index.html`.
 
 ## Al editar
 

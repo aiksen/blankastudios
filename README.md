@@ -17,4 +17,6 @@ Sirve la carpeta con un servidor local, por ejemplo `python3 -m http.server`, y 
 
 ## Publicar
 
-Se puede servir con GitHub Pages (Settings → Pages → rama `main`, carpeta raíz) o con cualquier hosting estático.
+La web está en **https://blankastudios.com**, servida por Cloudflare Pages desde la rama `main` de este repositorio: cada cambio que se sube a `main` se publica solo, sin paso de compilación. Cloudflare aplica las cabeceras de seguridad de `_headers`.
+
+La copia de GitHub Pages (aiksen.github.io/blankastudios) puede desactivarse en Settings → Pages.
