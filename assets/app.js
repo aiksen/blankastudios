@@ -25,10 +25,10 @@ const PROYECTOS = [
    en:{tipo:'Web tool', estado:'Available', rol:'Design and development', plataforma:'Web', boton:'Open calculators',
        desc:'Money calculators for Chile using today\'s UF: mortgage, net salary, severance pay, retirement and compound interest. The UF, UTM and dollar rate update automatically every morning with data from the Central Bank and the SII. No sign-up, formulas explained, and results you can share with a link.'},
    c1:'#bfe3ee', c2:'#8fc8da', motivo:'topo'},
-  {titulo:'Catering con Todo', año:2026, tipo:'Sitio web', estado:'Privado', rol:'Diseño y desarrollo web', plataforma:'Web',
+  {titulo:'Catering con Todo', año:2026, tipo:'Sitio web', estado:'Próximamente', rol:'Diseño y desarrollo web', plataforma:'Web',
    desc:'Web de presentación para una empresa de catering de Santiago de Chile que cocina para matrimonios, empresas, cumpleaños y eventos privados. Muestra cómo trabajan, sus trabajos y clientes, y un formulario que prepara la cotización para enviarla por Instagram.',
    privado:true,
-   en:{tipo:'Website', estado:'Private', rol:'Web design and development', plataforma:'Web',
+   en:{tipo:'Website', estado:'Coming soon', rol:'Web design and development', plataforma:'Web',
        desc:'Showcase website for a catering company in Santiago, Chile, that cooks for weddings, companies, birthdays and private events. It shows how they work, their past events and clients, and a form that prepares a quote to send through Instagram.'},
    c1:'#0d0e10', c2:'#0d0e10', motivo:'imagen', img:'img/catering-con-todo.png'}
 ];
@@ -265,14 +265,14 @@ const TXT = {
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
     conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
-    juego:'Minijuego: toca dos burbujas del mismo color', privado:'Proyecto privado', privadoNota:'Proyecto privado: no está disponible al público.', titulo:'Blanka Studios'},
+    juego:'Minijuego: toca dos burbujas del mismo color', privado:'Nuevo proyecto en desarrollo', privadoNota:'Nuevo proyecto en desarrollo. Muy pronto podrás verlo.', titulo:'Blanka Studios'},
   en:{nProy:'Projects', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
     heroP:'Independent creative studio. We tell stories through image, sound and interaction: games, short films and worlds that stay with you after the screen goes dark.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
     conH:'Let\'s talk.', pie:'Made from scratch', cerrar:'Close',
     tipo:'Type', año:'Year', estado:'Status', rol:'Role', formato:'Format', jugar:'Play now',
-    juego:'Mini game: tap two bubbles of the same color', privado:'Private project', privadoNota:'Private project: not publicly available.', titulo:'Blanka Studios'}
+    juego:'Mini game: tap two bubbles of the same color', privado:'New project in development', privadoNota:'New project in development. Coming soon.', titulo:'Blanka Studios'}
 };
 let lang = 'es';
 try { if(localStorage.getItem('bk-lang') === 'en') lang = 'en'; } catch(e) {}
