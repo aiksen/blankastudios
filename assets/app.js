@@ -260,14 +260,14 @@ const bubbles = (() => {
 /* Textos fijos de la página en los dos idiomas */
 const TXT = {
   es:{nProy:'Proyectos', nCon:'Contacto', idioma:'Idioma', inicio:'Blanka Studios, inicio',
-    heroP:'Creamos videojuegos con alma y webs que hacen crecer tu negocio. Tú traes la idea, nosotros le damos vida.',
+    heroP:'Creamos juegos para móviles y soluciones digitales para tu negocio. Tú traes la idea, nosotros le damos vida.',
     verProy:'Ver proyectos', proyP:'Nuestro trabajo. Pulsa un proyecto para ver la ficha completa.',
     nota:'Para añadir más proyectos, edita la lista PROYECTOS en assets/app.js.', filtrar:'Filtrar por tipo', todos:'Todos',
     conH:'Hablemos.', pie:'Hecho desde cero', cerrar:'Cerrar',
     tipo:'Tipo', año:'Año', estado:'Estado', rol:'Rol', formato:'Formato', jugar:'Jugar ahora',
     juego:'Minijuego: toca dos burbujas del mismo color', privado:'Nuevo proyecto en desarrollo', privadoNota:'Nuevo proyecto en desarrollo. Muy pronto podrás verlo.', titulo:'Blanka Studios'},
   en:{nProy:'Projects', nCon:'Contact', idioma:'Language', inicio:'Blanka Studios, home',
-    heroP:'We make games with soul and websites that grow your business. You bring the idea, we bring it to life.',
+    heroP:'We make mobile games and digital solutions for your business. You bring the idea, we bring it to life.',
     verProy:'See projects', proyP:'Our work. Tap a project to see the full details.',
     nota:'To add more projects, edit the PROYECTOS list in assets/app.js.', filtrar:'Filter by type', todos:'All',
     conH:'Let\'s talk.', pie:'Made from scratch', cerrar:'Close',
