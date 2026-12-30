@@ -96,7 +96,10 @@ dialog h3{font-size:clamp(36px,5vw,64px)}
 dialog dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0;font-size:15px}
 dialog dt{color:var(--dim)}dialog dd{margin:0}
 dialog p{margin:0;color:#d3d4d8}
-dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:#000a;color:var(--ink);font-size:24px;cursor:pointer}
+dialog .x{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:grid;place-items:center;width:48px;height:48px;border:1px solid #0003;border-radius:50%;background:var(--ink);color:#050506;cursor:pointer;box-shadow:0 4px 16px #0008}
+dialog .x svg{width:20px;height:20px}
+#d-close{background:none;color:var(--dim);border:1px solid var(--line);font:500 15px Inter,sans-serif;min-height:48px;padding:0 20px;cursor:pointer}
+#d-close:hover{color:var(--ink);border-color:var(--ink)}
 @media(max-width:760px){dialog .dl{grid-template-columns:1fr}dialog .art svg{aspect-ratio:16/10}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
